@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Traditional Dresses!</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#f6f7fb;color:#333}
+
+header{
+    display:flex;
+    justify-content:space-between;
+    padding:15px 30px;
+    background:#fff;
+    box-shadow:0 2px 8px #0001
+}
+
+nav a{
+    margin-left:15px;
+    text-decoration:none;
+    color:#333;
+    font-weight:bold
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    padding:30px;
+    max-width:1000px;
+    margin:auto
+}
+
+.card{
+    background:#fff;
+    padding:12px;
+    border-radius:8px;
+    text-align:center;
+    box-shadow:0 3px 10px #0001
+}
+
+.card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border-radius:6px
+}
+
+.price{
+    color:#ff6f61;
+    font-weight:bold;
+    margin:6px 0
+}
+
+button{
+    background:#ff6f61;
+    color:#fff;
+    border:0;
+    padding:6px 12px;
+    border-radius:5px;
+    cursor:pointer
+}
+
+.cart{
+    max-width:800px;
+    margin:20px auto;
+    background:#fff;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 3px 10px #0001
+}
+
+.item{
+    display:flex;
+    justify-content:space-between;
+    border-bottom:1px solid #eee;
+    padding:6px 0
+}
+
+.total{text-align:right;margin-top:10px;font-weight:bold}
+.order{width:100%;margin-top:10px}
+
+footer{
+    text-align:center;
+    padding:15px;
+    background:#fff
+}
+h1, h2 {
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+header h1 {
+    text-transform: uppercase;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.15);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html"><h2>Traditional Dresses!</h2></a>
+    <nav>
+        <a href="#products">Shop</a>
+        <a href="#cart">Cart</a>
+    </nav>
+</header>
+
+<div id="products" class="grid">
+    <div class="card">
+            <img src="https://www.lavanyathelabel.com/cdn/shop/files/0H8A2972_79ad4ee3-56f9-487f-9756-95ab90c128c6_400x.jpg?v=1755064297">
+            <h3>Blue Anarkali</h3>
+            <p class="price">₹ 1200</p>
+            <button onclick="add(1,'Blue Anarkali',1200)">Add</button>
+        </div>
+        <div class="card">
+            <img src="https://cdn.shopaccino.com/calmna/categories/dsc2085-copy-101086815976799l-11034327814365_s.jpg?v=652">
+            <h3> Pink Ghagra</h3>
+            <p class="price"> ₹1500 </p>
+            <button onclick="add(2,'Pink Ghagra',1500)">Add</button>
+        </div>
+        <div class="card">
+            <img src="https://media.samyakk.com/pub/media/catalog/product/g/r/green-shimmer-organza-designer-lehenga-with-printed-jacket-gc4759-b.jpg">
+            <h3> One-Peice</h3>
+            <p class="price">₹ 1600 </p>
+            <button onclick="add(3,'One-Piece',1600)">Add</button>
+        </div>
+        <div class="card">
+<img src="https://ambraee.com/cdn/shop/articles/sharara-sets_520x500_cedc4f31-edf6-456b-9250-0f632a4aca50.webp?v=1696317427">
+<h3> Olieve Green Shaarara</h3>
+<p class="price"> ₹800</p>
+<button onclick="add(4,'Olieve Green Shaarara',800)">Add</button>
+</div>
+<div class="card">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQZfFRaYIN4cfEMFF_0xcgnkPiqbtg3pcjlA&s">
+<h3>Casual Ghagra</h3>
+<p class="price"> ₹900 </p>
+<button onclick="add(5,'DCasual Ghagra',900)">Add</button>
+</div>
+<div class="card">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRd6zM5nFRiVmSNEWRJ5coIt5NQm0c_tnCKpw&s">
+<h3>White Dress</h3>
+<p class="price"> ₹1000</p>
+<button onclick="add(6,'White Dress',1000)">Add</button>
+</div>
+<div class="card">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQmwldmlIB1P3pYXhP69BXF5sRDwu0wBpypkw&s">
+<h3>Elegant Evening Gown</h3>
+<p class="price"> ₹1100</p>
+<button onclick="add(7,'Elegant Evening Gown',1100)">Add</button>
+</div>
+<div class="card">
+<img src="https://ambraee.com/cdn/shop/files/035A6595.webp?v=1692768350&width=1080">
+<h3> Floral Green Dress</h3>
+<p class="price"> ₹1300</p>
+<button onclick="add(8,'Floral Green Dress',1300)">Add</button>
+</div>
+</div>
+
+<section id="cart" class="cart">
+    <h2>Your Bill (<span id="count">0</span>)</h2>
+    <div id="list"></div>
+    <div class="total">Total: ₹<span id="total">0</span></div>
+    <button class="order" onclick="order()">Place Order</button>
+</section>
+
+<footer>© 2026 GLAMOUR</footer>
+
+<script>
+var cart=[];
+function add(id,name,price){
+    for(var i=0;i<cart.length;i++)
+        if(cart[i].id==id){cart[i].qty++;show();return;}
+    cart.push({id:id,name:name,price:price,qty:1});
+    show();
+}
+function remove(i){cart.splice(i,1);show();}
+function order(){
+    if(!cart.length)return alert("Cart empty");
+    alert("Order Placed!");
+    cart=[];show();
+}
+function show(){
+    var t=0,c=0,h="";
+    for(var i=0;i<cart.length;i++){
+        t+=cart[i].price*cart[i].qty;
+        c+=cart[i].qty;
+        h+="<div class='item'>"+cart[i].name+
+           " (x"+cart[i].qty+") - ₹"+
+           (cart[i].price*cart[i].qty).toFixed(2)+
+           " <button onclick='remove("+i+")'>X</button></div>";
+    }
+    list.innerHTML=h;
+    count.innerHTML=c;
+    total.innerHTML=t.toFixed(2);
+}
+show();
+</script>
+
+</body>
+</html>

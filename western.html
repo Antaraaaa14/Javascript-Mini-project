@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Western Dresses!</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial
+        }
+
+        body {
+            background: #f6f7fb;
+            color: #333
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 30px;
+            background: #fff;
+            box-shadow: 0 2px 8px #0001
+        }
+
+        nav a {
+            margin-left: 15px;
+            text-decoration: none;
+            color: #333;
+            font-weight: bold
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            padding: 30px;
+            max-width: 1000px;
+            margin: auto
+        }
+
+        .card {
+            background: #fff;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 3px 10px #0001
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 6px
+        }
+
+        .price {
+            color: #3498db;
+            font-weight: bold
+        }
+
+        button {
+            background: #3498db;
+            color: #fff;
+            border: 0;
+            padding: 6px 12px;
+            border-radius: 5px;
+            cursor: pointer
+        }
+
+        .cart {
+            max-width: 800px;
+            margin: 20px auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px
+        }
+
+        .item {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #eee
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: #fff
+        }
+
+        h1,
+        h2 {
+            letter-spacing: 2px;
+            font-weight: 800;
+        }
+
+        header h1 {
+            text-transform: uppercase;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        .order {
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html">
+            <h2>Western Dresses!!</h2>
+        </a>
+        <nav>
+            <a href="#products">Shop</a>
+            <a href="#cart">Cart</a>
+        </nav>
+    </header>
+
+    <div id="products" class="grid">
+
+        <div class="card">
+            <img src="https://gullabear.com/wp-content/uploads/2024/07/1499-1-scaled.jpg">
+            <h3>Casual One Piece</h3>
+            <p class="price">₹700</p>
+            <button onclick="add(1,'Casual One Piece',700)">Add</button>
+        </div>
+
+        <div class="card">
+            <img
+                src="https://assets.ajio.com/medias/sys_master/root/20241223/3irh/67692acdc148fa1b30586ba4/-473Wx593H-700969087-brown-MODEL.jpg">
+            <h3>Skinny Dress</h3>
+            <p class="price">₹900</p>
+            <button onclick="add(2,'Skinny Dress',900)">Add</button>
+        </div>
+
+        <div class="card">
+            <img src="https://images.meesho.com/images/products/306320149/q8baw_512.webp?width=512">
+            <h3>Cut One Piece</h3>
+            <p class="price">₹800</p>
+            <button onclick="add(3,'Cut One Piece',800)">Add</button>
+        </div>
+
+        <div class="card">
+            <img
+                src="https://5.imimg.com/data5/SELLER/Default/2021/9/DJ/YE/OL/135849435/ladies-designer-western-wear-dress.jpg">
+            <h3>Black White one piece</h3>
+            <p class="price"> ₹1000 </p>
+            <button onclick="add(4,'Black White One Piece',1000)">Add</button>
+        </div>
+
+        <div class="card">
+            <img src="https://i.pinimg.com/736x/84/d8/5c/84d85c8c67c32c61c618c18299a17c36.jpg">
+            <h3> Elegant Short One piece</h3>
+            <p class="price">₹890</p>
+            <button onclick="add(5,'Elegant Short One piece',890)">Add</button>
+        </div>
+
+        <div class="card">
+            <img
+                src="https://5.imimg.com/data5/ECOM/Default/2024/1/374325965/TC/SX/QO/155907656/3-3feb1e50-873a-4699-92e5-2bd9c09cbdc9.jpg">
+            <h3>Leather Dress</h3>
+            <p class="price"> ₹950 </p>
+            <button onclick="add(6,'Leather Dress',950)">Add</button>
+        </div>
+
+        <div class="card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTK263ZsMB6LvIVatTFJI8_lTluLoe1p7mnfg&s">
+            <h3> Denim Dress </h3>
+            <p class="price"> ₹1200 </p>
+            <button onclick="add(7,'Denim Dress',1200)">Add</button>
+        </div>
+
+        <div class="card">
+            <img
+                src="https://cdn.shopify.com/s/files/1/0031/7865/9909/files/img_1920x_6656f59d121703-24422868-56728299.webp?v=1751626902">
+            <h3> White Dress </h3>
+            <p class="price"> ₹1050</p>
+            <button onclick="add(8,'White Dress',1050)">Add</button>
+        </div>
+
+    </div>
+
+    <section id="cart" class="cart">
+        <h2>Your Bill (<span id="count">0</span>)</h2>
+        <div id="list"></div>
+        <div class="total">Total: ₹<span id="total">0</span></div>
+        <button class="order" onclick="order()">Place Order</button>
+    </section>
+
+    <footer>© 2026 Glamour</footer>
+
+    <script>
+        var cart = [];
+        function add(id, name, price) {
+            for (var i = 0; i < cart.length; i++)
+                if (cart[i].id == id) { cart[i].qty++; show(); return; }
+            cart.push({ id: id, name: name, price: price, qty: 1 });
+            show();
+        }
+        function remove(i) { cart.splice(i, 1); show(); }
+        function order() {
+            if (!cart.length) return alert("Cart empty");
+            alert("Order Placed!");
+            cart = []; show();
+        }
+        function show() {
+            var t = 0, c = 0, h = "";
+            for (var i = 0; i < cart.length; i++) {
+                t += cart[i].price * cart[i].qty;
+                c += cart[i].qty;
+                h += "<div class='item'>" + cart[i].name +
+                    "(x" + cart[i].qty + ") - ₹" +
+                    (cart[i].price * cart[i].qty).toFixed(2) +
+                    "<button onclick='remove(" + i + ")'>X</button></div>";
+            }
+            list.innerHTML = h;
+            count.innerHTML = c;
+            total.innerHTML = t.toFixed(2);
+        }
+        show();
+    </script>
+
+</body>
+
+</html>
